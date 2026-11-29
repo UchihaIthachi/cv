@@ -1,7 +1,26 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-11-29",
   "profile": "https://github.com/UchihaIthachi",
   "contributions": [
+    {
+      "org": "jaegertracing",
+      "repo": "jaeger",
+      "project": "Jaeger (CNCF)",
+      "number": 10311,
+      "kind": "pr",
+      "status": "review",
+      "date": "2026-11-28",
+      "title": "fix(mcp): Bound the tool name label in MCP metrics",
+      "summary": "Jaeger's MCP metrics labelled each call with the tool name sent by the client, so calls to made-up tool names each created a new metrics series (unbounded cardinality from untrusted input). The fix keeps the name only for registered tools and records anything else as `_OTHER`; a new test fails without it. Found and measured it myself and filed #10310.",
+      "diff": "3 files · +73 −1",
+      "tags": [
+        "Go",
+        "MCP",
+        "OpenTelemetry metrics"
+      ],
+      "url": "https://github.com/jaegertracing/jaeger/pull/10311",
+      "note": "Opened 28 Nov 2026"
+    },
     {
       "org": "kedacore",
       "repo": "keda",
