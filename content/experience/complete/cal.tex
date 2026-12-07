@@ -1,47 +1,151 @@
 % CAL entry with every detail, used only by documents/cv/full.tex.
-% The other CVs use content/experience/full/cal.tex; one-page resumes use short/cal.tex.
+% Short plain lines: what was done, one per bullet. Other CVs use full/cal.tex;
+% one-page resumes use short/cal.tex.
 \par
 \noindent
 \textbf{Software Engineer --- Trading Systems} \hfill \textit{Sep 2026 -- Present}\\
 \noindent
 \textit{CAL | Colombo, Sri Lanka}\\[0.05em]
 
-\begin{itemize}[leftmargin=*, itemsep=0.3em, topsep=0.01em]
-  \item Building CAL's in-house electronic trading platform: a direct gateway to the \kw{Colombo Stock Exchange (CSE)} plus the dealing, operations, testing and compliance tools around it. I own it end to end, from certification and architecture to resilience, observability and the go-live readiness case. Every number below comes from a recorded run, test or register in the project.
+\noindent Building CAL's own trading platform: a direct gateway to the \kw{Colombo Stock Exchange (CSE)} and the dealing, operations and testing tools around it. I own it end to end.
 
-  \item \textbf{Exchange certification.} Led CSE's \kw{188}-case \kw{exchange certification}: a Certification Runner drives each case, compares every FIX field with CSE's expected values and explains each difference as a documented reason or something new. It fills copies of CSE's certification workbook for submission and review; runs on a simulator are marked as rehearsals and never filed as exchange evidence.
+\providecommand{\calgroup}[1]{\vspace{0.25em}\noindent\textbf{#1}\vspace{-0.15em}}
+\providecommand{\calbegin}{\begin{itemize}[leftmargin=*, itemsep=0.05em, topsep=0.1em]}
 
-  \item \textbf{Connectivity.} \kw{FIX 5.0 SP2} on \kw{QuickFIX/J}: two trading sessions and a drop-copy session that confirms every execution for reconciliation, sequence-number recovery by gap fill as CSE specifies, end-of-day logout handling, primary/mirror endpoint failover and client-side rate limiting under the exchange's message cap. Reconnects back off and stay inside the exchange's limits on logins and replay requests.
-
-  \item \textbf{Market data.} \kw{Java NIO} decoder for the \kw{MITCH} UDP multicast feed: A/B line arbitration (first packet wins), gap detection with replay requests, a snapshot and re-join when a gap is too large, a price-level order book, all within the exchange's daily recovery-login limits, and automatic re-join of a quiet multicast group. Screens show degraded data as degraded, never stale prices as live.
-
-  \item \textbf{Order path.} \kw{Event-sourced CQRS}: a \kw{Chronicle Queue} write-ahead journal written before an order leaves, and \kw{PostgreSQL} as a rebuildable async read model, so no database write sits between a trader and the exchange. One writer per session, a token-bucket throttle and ordered per-client delivery; every execution report is journalled before it is applied; the day's order state is rebuilt from the journal after a restart and drop-copy \kw{reconciliation} alerts on any difference. Never traded for speed: journal before send, full wire log, an audit line for every action, \kw{0 lost} and \kw{0 duplicated} orders.
-
-  \item \textbf{Exchange simulator.} Python control plane and Java price-time matching engine covering trading phases, auctions, all-or-none orders, busts and corrections, built from the exchange's documents and captured wire traffic. It replays \kw{1,700+} real exchange conversations with \kw{zero parity failures}; any disagreement with the real exchange becomes a simulator fix and a test. Profiling cut its cost per order from 155\,ms to 0.2\,ms with 25,000 resting orders. It can be told to misbehave (below).
-
-  \item \textbf{Test automation.} One runner with named levels: \kw{L1} unit, console and script tests; \kw{L2} the full certification suite against the simulator in an isolated copy on shifted ports, in the workbook's order; \kw{L2PY} the same suite against a \kw{second, independent simulator}, so one mock's bug cannot hide a gateway bug (one mock accepted an amend the real exchange refuses); \kw{L3} selected cases on the exchange's test system, only when named. L2 gates on a reviewed file of expected outcomes (some correct results are rejections), never on ``all green''. A smart check fingerprints each test group's inputs and skips unchanged groups. Tests also pin decisions: every untrusted page sink escaped, the agreed security headers, every alert linked to a runbook, every experiment given a phase. \kw{1,300+ automated tests} in CI, including \kw{343} console tests.
-
-  \item \textbf{Fault tolerance.} A test-only chaos service with \kw{29} named faults (application crashes and slow or failing journal writes; exchange disconnects, silence, sequence skips, duplicate and flooded execution reports, forced logouts and rejected logons; market-data degradation; network loss, hangs, latency, bandwidth limits and resets), \kw{13} process and host faults in the lab script (kill -9, freezing the gateway, the simulator or the host, a market-data burst, a day close mid-trading, the reporting database going down) and \kw{3} crash points on the order path: journalled but not sent, sent but not acknowledged, fill journalled but not applied. After each crash every order must end in exactly one correct state. Fail closed: after a restart a gate holds new orders until the journal is replayed and the exchange has answered for every order in flight; the reporting database being down never stops trading.
-
-  \item \textbf{Recovery, measured.} Killed with no warning under load, the gateway read back \kw{5,438} journal records whole, restored \kw{365} open orders and reopened order entry in about \kw{2\,s}, with \kw{0 lost} and \kw{0 duplicated}. Endpoint failover took about \kw{32\,s} from primary failure to trading on the mirror, on the exchange's test environment. A recovery matrix per capability (order entry, execution reports, drop copy, market data, reporting database, configuration, host) keeps target RTO/RPO (left undecided until the business sets them), what the design allows, what a drill has shown with evidence, and the gap in separate columns. Off-host backups with write-once retention and a monthly restore drill with an audit-chain check are designed.
-
-  \item \textbf{Performance engineering.} \kw{200+} experiments logged, each with a phase. After a broad screen of collectors, heap and JIT settings produced one winner in fifteen runs, inside the timer's resolution, I replaced it with a broad-to-narrow method: profiles and soaks find costs; a fix is decided by one change against one primary measure it acts on directly, with at least three interleaved baselines to measure the noise first and end-to-end latency as a guard, not the target. Every run gets a verdict fixed in advance (OK, knee, fail, invalid because of the mock, the load generator or the host, skipped); validity is judged per dimension (workload, generator, mock, host, configuration, instrumentation, correctness). The load generator is open loop and times latency from the scheduled send (no coordinated omission); every percentile is quoted with its sample count; runs are checked against the wall clock for host sleep.
-
-  \item \textbf{Performance results.} A \kw{6-hour} soak kept total GC pause time at most \kw{0.20\%} of any hour and committed heap at most \kw{274\,MB} of a \kw{1\,GB} limit; breaking the soak's own GC log down by collection type showed a four-fold rise in collections was G1 reacting to a growing live heap, not a leak, so collector tuning was parked on evidence. A lock-contention profile traced slow journal-file look-ups under the append lock to how request threads are created; the counter left behind read \kw{0} in about \kw{40} runs, so the fix waits until the cost can be reproduced on demand. A steady \kw{100 orders/s} target was held cleanly in \kw{2 of 3} long holds so far. Capacity is kept as three separate numbers (what the gateway can carry, what it is configured to let through, what the exchange allows), with pass rules for steady, burst (10\(\times\)) and stretch (2\(\times\)) rates set before the runs.
-
-  \item \textbf{Observability.} \kw{54} SLO burn-rate alert rules and \kw{12} log rules, each linked to a runbook that a script checks, and a dead-man switch on a separate host; \kw{9} dashboards, each for one question (overview, trading flow, FIX sessions, SLOs, saturation, dependencies, exceptions, one order's whole life by ID, firing alerts with their runbooks). \kw{Prometheus}, \kw{Grafana}, \kw{OpenSearch} with Fluent Bit and Tempo traces; structured logs carry the order ID and session; the FIX wire log is kept in full as the referee. Every slow path an investigation found leaves a named counter.
-
-  \item \textbf{Security.} A threat model with assets, trust boundaries, threat actors and an attack tree rooted at ``an unauthorised order reaches the exchange''. Fails closed at start-up if security is off or an operations password is blank; session cookies (HttpOnly, SameSite, Secure) instead of passwords on every call; CSRF protection; layered authorisation filters (session, page access, read scope, per-account order placement); a kill switch that alerts if its state has not reached disk; a staged content security policy; a tamper-evident audit log (SHA-256 hash chain) with each event's origin; exchange passwords masked in every log, journal and screen. Local-only scanning from images pinned by digest: dependencies and SBOM, static analysis with custom rules, secret history, configuration, images, cloud posture, and checks for what AI-written code tends to bring in (hidden Unicode, disabled TLS checks, hard-coded secret fallbacks, invented packages). Hardened containers (non-root, read-only root filesystem, all capabilities dropped). Certification and production gates kept apart, so a security fix cannot quietly undo a certified behaviour.
-
-  \item \textbf{CI/CD.} \kw{8} pipeline jobs (certification records, operations console, exchange mock with a parity check, gateway build with per-module coverage floors on the order path, the certification suite on two simulators, connection targets, integration), reproducible on a laptop with one script. Release rules: build once and run the installed, read-only release; keep the last five; roll back in seconds by switching a link, automatically if the health check fails within a minute; migrations only add (expand, then contract); one deploy at a time, never in the blackout window; a decision table for switch-off, rollback, fix-forward or restore. Scheduled jobs alert when they fail and when they do not run. Every dependency change needs a release at least \kw{14} days old, a vulnerability scan before and after, exact pins, a check that the package really exists, and a recorded decision.
-
-  \item \textbf{Local-ready.} One entrypoint brings up the simulator, the supporting containers and the gateway, waiting on each health endpoint; one command switches between the simulator and the exchange's test environment and shows which is active; load, soak and chaos tests run only against the simulator.
-
-  \item \textbf{Agentic development.} Built with an \kw{AI agent} under guardrails: an agent-ready repository (a vendor-neutral agents page, rules page, work map and learning map read in a fixed order; a session loop; a script that resolves any bug, decision or fix ID in one call; a document catalogue). The agent records fixes, decisions, bugs, exchange facts and gotchas as they happen, with IDs checked for duplicates and dead links. It reads code, logs and specifications and drafts; I set the questions, run the lab and make every commit. Order-path changes stay behind default-off switches; nothing leaves the machine; primary sources outrank any model; outside reviews are checked point by point against the code. Each agent mistake became a rule or a check.
-
-  \item \textbf{Documentation and evidence.} One experiment registry generates the performance map and \kw{28} topic pages, with a check mode that fails on stale or unsupported entries; a reporting standard every performance page links to; charts redrawn by script from raw data with checksums. Every claim carries a state (in the repository, installed, observed on the host, measured): \kw{146} requirements are linked to \kw{42} evidence items and a \kw{62}-item readiness checklist, and nothing is ticked without a link.
-
-  \item Built the ops console and the \kw{React} dealing screen, with pre-trade warnings for price bands, self-match and all-or-none orders.
-
-  \item \textbf{Stack:} Java 21, Spring Boot, QuickFIX/J, Java NIO, Chronicle Queue, PostgreSQL, FIX 5.0 SP2, MITCH, event sourcing / CQRS, Prometheus, Grafana, OpenSearch, Tempo, Docker, GitLab CI, Python, React.
+\calgroup{Exchange certification}
+\calbegin
+  \item Led CSE's \kw{188}-case certification.
+  \item Built a tool that runs each case and checks every FIX field against CSE's expected values.
+  \item It fills CSE's certification workbook automatically; simulator runs are marked as practice, not evidence.
 \end{itemize}
+
+\calgroup{Exchange connection}
+\calbegin
+  \item \kw{FIX 5.0 SP2} with \kw{QuickFIX/J}: two trading sessions and one drop-copy session.
+  \item Message gap recovery, end-of-day logout and switching to the backup endpoint.
+  \item Rate limiting under the exchange's message cap; reconnects stay inside its login limits.
+\end{itemize}
+
+\calgroup{Market data}
+\calbegin
+  \item \kw{Java NIO} decoder for the \kw{MITCH} UDP multicast feed, with a live order book.
+  \item Uses whichever of the two feed lines arrives first; fills gaps by replay, or by snapshot when a gap is too big.
+  \item Screens show when market data is degraded instead of showing old prices as live.
+\end{itemize}
+
+\calgroup{Order path}
+\calbegin
+  \item Every order is written to a \kw{Chronicle Queue} journal before it is sent; \kw{PostgreSQL} is rebuilt from it in the background.
+  \item No database write between a trader and the exchange.
+  \item After a restart, the day's orders are rebuilt from the journal and checked against the exchange's drop copy.
+  \item One writer per session, per-client ordering and a rate throttle.
+\end{itemize}
+
+\calgroup{Exchange simulator}
+\calbegin
+  \item Built a simulator of the exchange (Python control, Java matching engine): trading phases, auctions, all-or-none orders, busts, corrections.
+  \item Replays \kw{1,700+} real exchange conversations with \kw{zero} differences.
+  \item Made it about \kw{775x} faster per order (155\,ms to 0.2\,ms with 25,000 resting orders).
+  \item Every difference found against the real exchange became a simulator fix and a test.
+\end{itemize}
+
+\calgroup{Testing}
+\calbegin
+  \item \kw{1,300+} automated tests, including \kw{343} for the operations console.
+  \item The full certification suite runs locally against two separate simulators, in its own copy so it never touches the normal setup.
+  \item Results are compared with a reviewed list of expected outcomes, because some correct results are rejections.
+  \item A script reruns only the tests whose inputs changed.
+  \item Tests that stop fixed problems coming back: page escaping, security headers, alert runbook links.
+\end{itemize}
+
+\calgroup{Failure testing}
+\calbegin
+  \item \kw{29} faults that can be switched on by name: crashes, slow journal writes, exchange disconnects, duplicate messages, network loss and delay.
+  \item \kw{13} process and machine faults in the lab: kill, freeze, database down, end of day during trading.
+  \item \kw{3} points where the gateway can be crashed on purpose: after journalling, after sending, after receiving a fill.
+  \item After a restart, new orders wait until every in-flight order is accounted for.
+  \item The reporting database going down does not stop trading.
+\end{itemize}
+
+\calgroup{Recovery results}
+\calbegin
+  \item Killed with no warning under load: \kw{5,438} journal records read back, \kw{365} open orders restored, trading open again in about \kw{2\,s}.
+  \item \kw{0} orders lost, \kw{0} sent twice.
+  \item About \kw{32\,s} to switch to the backup endpoint, on the exchange's test system.
+  \item A recovery table per part of the system: target, what the design allows, what a drill showed, and the gap.
+\end{itemize}
+
+\calgroup{Performance}
+\calbegin
+  \item Ran and logged \kw{200+} performance experiments.
+  \item One change at a time, measured against the run-to-run noise first.
+  \item Runs where the test setup was the bottleneck are marked invalid, not counted as failures.
+  \item The load tool sends on a fixed schedule, so slowdowns show up instead of hiding.
+  \item 6-hour test: garbage collection paused at most \kw{0.20\%} of any hour; memory at most \kw{274\,MB} of \kw{1\,GB}.
+  \item Found a slow journal look-up caused by how web threads are created; its counter read \kw{0} in about \kw{40} runs.
+  \item \kw{100} orders/s held cleanly in \kw{2 of 3} long runs so far.
+  \item Kept three capacity numbers apart: what the gateway can carry, what it is set to allow, what the exchange allows.
+\end{itemize}
+
+\calgroup{Monitoring}
+\calbegin
+  \item \kw{54} alert rules on service targets and \kw{12} on log patterns, each linked to a checked runbook.
+  \item An alert that fires if monitoring itself stops.
+  \item \kw{9} dashboards, including one that follows a single order from start to end.
+  \item \kw{Prometheus}, \kw{Grafana}, \kw{OpenSearch}, Tempo traces; every FIX message logged in full.
+  \item A counter added for every slow path found.
+\end{itemize}
+
+\calgroup{Security}
+\calbegin
+  \item Wrote a threat model; the main risk: an unauthorised order reaching the exchange.
+  \item Refuses to start if security is off or an operations password is blank.
+  \item Session cookies, CSRF protection and per-account order permissions.
+  \item A kill switch that stops order entry; an audit log that shows tampering (SHA-256 chain).
+  \item Exchange passwords masked in every log, journal and screen.
+  \item All security scans run locally; code never leaves the machine.
+  \item Extra checks for mistakes AI-written code tends to make: hidden characters, disabled TLS checks, packages that do not exist.
+  \item Containers run as non-root with a read-only file system.
+\end{itemize}
+
+\calgroup{Build and release}
+\calbegin
+  \item \kw{8} CI jobs, all runnable on a laptop with one script.
+  \item A release is built once and the same build is installed; the last five are kept.
+  \item Rollback in seconds, and automatic if the health check fails within a minute.
+  \item Database changes only add, so a rollback is always possible.
+  \item Order-path changes ship switched off until tested.
+  \item Scheduled jobs alert when they fail and when they do not run.
+  \item New libraries must be at least \kw{14} days old and pass a security scan before and after.
+\end{itemize}
+
+\calgroup{Local setup}
+\calbegin
+  \item One command starts the simulator, the support services and the gateway.
+  \item One command switches between the simulator and the exchange's test system.
+  \item Load and failure tests run only against the simulator.
+\end{itemize}
+
+\calgroup{Working with an AI agent}
+\calbegin
+  \item Set up the repository so an AI agent can start work without help: start pages, a work list, look-up scripts.
+  \item The agent reads code and logs and drafts; I decide, run the tests and make every commit.
+  \item Fixes, decisions and bugs are written down as they happen, each with an ID.
+  \item Every mistake the agent made became a rule or an automatic check.
+\end{itemize}
+
+\calgroup{Documentation and evidence}
+\calbegin
+  \item Performance pages are generated from one experiment log, with a check that fails when a page is out of date.
+  \item Every claim is marked: in code, installed, seen running, or measured.
+  \item \kw{146} requirements linked to \kw{42} pieces of evidence; a \kw{62}-item go-live checklist.
+\end{itemize}
+
+\calgroup{Screens}
+\calbegin
+  \item Built the operations console and the \kw{React} dealing screen, with warnings for price limits, self-matching and all-or-none orders.
+\end{itemize}
+
+\vspace{0.2em}
+\noindent\textit{Stack:} Java 21, Spring Boot, QuickFIX/J, Java NIO, Chronicle Queue, PostgreSQL, FIX 5.0 SP2, MITCH, Prometheus, Grafana, OpenSearch, Docker, GitLab CI, Python, React.\par
+\vspace{0.8em}
