@@ -1,149 +1,19 @@
-% CAL entry with every detail, used only by documents/cv/full.tex.
-% Short plain lines: what was done, one per bullet. Other CVs use full/cal.tex;
-% one-page resumes use short/cal.tex.
+% CAL entry for documents/cv/full.tex. Kept high level: internal design and test
+% figures stay out until CAL agrees to publish them.
 \par
 \noindent
 \textbf{Software Engineer --- Trading Systems} \hfill \textit{Sep 2026 -- Present}\\
 \noindent
 \textit{CAL | Colombo, Sri Lanka}\\[0.05em]
 
-\noindent Building CAL's own trading platform: a direct gateway to the \kw{Colombo Stock Exchange (CSE)} and the dealing, operations and testing tools around it. I own it end to end.
-
-\providecommand{\calgroup}[1]{\vspace{0.25em}\noindent\textbf{#1}\vspace{-0.15em}}
-\providecommand{\calbegin}{\begin{itemize}[leftmargin=*, itemsep=0.05em, topsep=0.1em]}
-
-\calgroup{Exchange certification}
-\calbegin
-  \item Led CSE's \kw{188}-case certification.
-  \item Built a tool that runs each case and checks every FIX field against CSE's expected values.
-  \item It fills CSE's certification workbook automatically; simulator runs are marked as practice, not evidence.
-\end{itemize}
-
-\calgroup{Exchange connection}
-\calbegin
-  \item \kw{FIX 5.0 SP2} with \kw{QuickFIX/J}: two trading sessions and one drop-copy session.
-  \item Message gap recovery, end-of-day logout and switching to the backup endpoint.
-  \item Rate limiting under the exchange's message cap; reconnects stay inside its login limits.
-\end{itemize}
-
-\calgroup{Market data}
-\calbegin
-  \item \kw{Java NIO} decoder for the \kw{MITCH} UDP multicast feed, with a live order book.
-  \item Uses whichever of the two feed lines arrives first; fills gaps by replay, or by snapshot when a gap is too big.
-  \item Screens show when market data is degraded instead of showing old prices as live.
-\end{itemize}
-
-\calgroup{Order path}
-\calbegin
-  \item Every order is written to a \kw{Chronicle Queue} journal before it is sent; \kw{PostgreSQL} is rebuilt from it in the background.
-  \item No database write between a trader and the exchange.
-  \item After a restart, the day's orders are rebuilt from the journal and checked against the exchange's drop copy.
-  \item One writer per session, per-client ordering and a rate throttle.
-\end{itemize}
-
-\calgroup{Exchange simulator}
-\calbegin
-  \item Built a simulator of the exchange (Python control, Java matching engine): trading phases, auctions, all-or-none orders, busts, corrections.
-  \item Replays \kw{1,700+} real exchange conversations with \kw{zero} differences.
-  \item Made it about \kw{775x} faster per order (155\,ms to 0.2\,ms with 25,000 resting orders).
-  \item Every difference found against the real exchange became a simulator fix and a test.
-\end{itemize}
-
-\calgroup{Testing}
-\calbegin
-  \item \kw{1,300+} automated tests, including \kw{343} for the operations console.
-  \item The full certification suite runs locally against two separate simulators, in its own copy so it never touches the normal setup.
-  \item Results are compared with a reviewed list of expected outcomes, because some correct results are rejections.
-  \item A script reruns only the tests whose inputs changed.
-  \item Tests that stop fixed problems coming back: page escaping, security headers, alert runbook links.
-\end{itemize}
-
-\calgroup{Failure testing}
-\calbegin
-  \item \kw{29} faults that can be switched on by name: crashes, slow journal writes, exchange disconnects, duplicate messages, network loss and delay.
-  \item \kw{13} process and machine faults in the lab: kill, freeze, database down, end of day during trading.
-  \item \kw{3} points where the gateway can be crashed on purpose: after journalling, after sending, after receiving a fill.
-  \item After a restart, new orders wait until every in-flight order is accounted for.
-  \item The reporting database going down does not stop trading.
-\end{itemize}
-
-\calgroup{Recovery results}
-\calbegin
-  \item Killed with no warning under load: \kw{5,438} journal records read back, \kw{365} open orders restored, trading open again in about \kw{2\,s}.
-  \item \kw{0} orders lost, \kw{0} sent twice.
-  \item About \kw{32\,s} to switch to the backup endpoint, on the exchange's test system.
-  \item A recovery table per part of the system: target, what the design allows, what a drill showed, and the gap.
-\end{itemize}
-
-\calgroup{Performance}
-\calbegin
-  \item Ran and logged \kw{200+} performance experiments.
-  \item One change at a time, measured against the run-to-run noise first.
-  \item Runs where the test setup was the bottleneck are marked invalid, not counted as failures.
-  \item The load tool sends on a fixed schedule, so slowdowns show up instead of hiding.
-  \item 6-hour test: garbage collection paused at most \kw{0.20\%} of any hour; memory at most \kw{274\,MB} of \kw{1\,GB}.
-  \item Found a slow journal look-up caused by how web threads are created; its counter read \kw{0} in about \kw{40} runs.
-  \item \kw{100} orders/s held cleanly in \kw{2 of 3} long runs so far.
-  \item Kept three capacity numbers apart: what the gateway can carry, what it is set to allow, what the exchange allows.
-\end{itemize}
-
-\calgroup{Monitoring}
-\calbegin
-  \item \kw{54} alert rules on service targets and \kw{12} on log patterns, each linked to a checked runbook.
-  \item An alert that fires if monitoring itself stops.
-  \item \kw{9} dashboards, including one that follows a single order from start to end.
-  \item \kw{Prometheus}, \kw{Grafana}, \kw{OpenSearch}, Tempo traces; every FIX message logged in full.
-  \item A counter added for every slow path found.
-\end{itemize}
-
-\calgroup{Security}
-\calbegin
-  \item Wrote a threat model; the main risk: an unauthorised order reaching the exchange.
-  \item Refuses to start if security is off or an operations password is blank.
-  \item Session cookies, CSRF protection and per-account order permissions.
-  \item A kill switch that stops order entry; an audit log that shows tampering (SHA-256 chain).
-  \item Exchange passwords masked in every log, journal and screen.
-  \item All security scans run locally; code never leaves the machine.
-  \item Extra checks for mistakes AI-written code tends to make: hidden characters, disabled TLS checks, packages that do not exist.
-  \item Containers run as non-root with a read-only file system.
-\end{itemize}
-
-\calgroup{Build and release}
-\calbegin
-  \item \kw{8} CI jobs, all runnable on a laptop with one script.
-  \item A release is built once and the same build is installed; the last five are kept.
-  \item Rollback in seconds, and automatic if the health check fails within a minute.
-  \item Database changes only add, so a rollback is always possible.
-  \item Order-path changes ship switched off until tested.
-  \item Scheduled jobs alert when they fail and when they do not run.
-  \item New libraries must be at least \kw{14} days old and pass a security scan before and after.
-\end{itemize}
-
-\calgroup{Local setup}
-\calbegin
-  \item One command starts the simulator, the support services and the gateway.
-  \item One command switches between the simulator and the exchange's test system.
-  \item Load and failure tests run only against the simulator.
-\end{itemize}
-
-\calgroup{Working with an AI agent}
-\calbegin
-  \item Set up the repository so an AI agent can start work without help: start pages, a work list, look-up scripts.
-  \item The agent reads code and logs and drafts; I decide, run the tests and make every commit.
-  \item Fixes, decisions and bugs are written down as they happen, each with an ID.
-  \item Every mistake the agent made became a rule or an automatic check.
-\end{itemize}
-
-\calgroup{Documentation and evidence}
-\calbegin
-  \item Performance pages are generated from one experiment log, with a check that fails when a page is out of date.
-  \item Every claim is marked: in code, installed, seen running, or measured.
-  \item \kw{146} requirements linked to \kw{42} pieces of evidence; a \kw{62}-item go-live checklist.
-\end{itemize}
-
-\calgroup{Screens}
-\calbegin
-  \item Built the operations console and the \kw{React} dealing screen, with warnings for price limits, self-matching and all-or-none orders.
+\begin{itemize}[leftmargin=*, itemsep=0.3em, topsep=0.01em]
+  \item Building CAL's in-house electronic trading platform: a direct gateway to the \kw{Colombo Stock Exchange (CSE)} and the dealing, operations and testing tools around it.
+  \item Leading CSE's \kw{188}-case \kw{exchange certification} (in progress); built a tool that runs each case and checks the results against CSE's expected values.
+  \item Exchange connection: \kw{FIX 5.0 SP2} trading and drop-copy sessions on \kw{QuickFIX/J}, and a \kw{Java NIO} decoder for the \kw{MITCH} multicast market-data feed.
+  \item Order handling in \kw{Java 21} with \kw{Chronicle Queue} and \kw{PostgreSQL}; built an \kw{exchange simulator} for testing.
+  \item Failure and recovery testing, performance testing, monitoring (\kw{Prometheus}, \kw{Grafana}, \kw{OpenSearch}) and security checks.
+  \item Built the operations console and the \kw{React} dealing screen.
+  \item Automated tests in \kw{GitLab CI}; built with an \kw{AI agent} under CI checks, with every change reviewed and committed by me.
 \end{itemize}
 
 \vspace{0.2em}
