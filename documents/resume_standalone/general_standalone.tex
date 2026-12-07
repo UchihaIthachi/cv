@@ -203,11 +203,10 @@ Software Engineer specializing in \skw{Distributed Systems}, \skw{Microservices}
 {Colombo, Sri Lanka}
 
 \begin{itemize}[leftmargin=*, itemsep=0.2em, topsep=0.1em]
-  \item Building and owning CAL's in-house trading platform: a direct gateway to the \skw{Colombo Stock Exchange (CSE)} and dealing tools.
-  \item Led CSE's \skw{188}-case \skw{exchange certification} with a Certification Runner that checks and explains every FIX field difference.
-  \item \kw{Event-sourced CQRS} order path (\kw{Chronicle Queue} journal, \kw{PostgreSQL} read model, no DB write on the order path); \kw{FIX 5.0 SP2} trading and drop copy (\kw{QuickFIX/J}); \kw{Java NIO} \kw{MITCH} multicast decoder.
-  \item Exchange simulator with \skw{zero parity failures} over \skw{1,700+} real exchange conversations; \skw{1,300+ automated tests} in CI.
-  \item Crash under load: \skw{365} open orders restored and order entry back in about \skw{2\,s}, \skw{0 lost or duplicated}; endpoint failover in about \skw{32\,s}; built with an \kw{AI agent} under CI and evidence gates.
+  \item Building CAL's in-house trading platform: a direct gateway to the \skw{Colombo Stock Exchange (CSE)} and the dealing tools around it.
+  \item Leading CSE's \skw{188}-case \skw{exchange certification} (in progress), with a tool that runs each case and checks the results.
+  \item \kw{FIX 5.0 SP2} trading and drop-copy sessions (\kw{QuickFIX/J}); \kw{Java NIO} decoder for the \kw{MITCH} market-data feed; \kw{Java 21}, \kw{Chronicle Queue}, \kw{PostgreSQL}.
+  \item Exchange simulator, automated tests in CI, failure testing, monitoring and security checks; built with an \kw{AI agent}, with every change reviewed and committed by me.
 \end{itemize}
 \vspace{0.12em}
 
