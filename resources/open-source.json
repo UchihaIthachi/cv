@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-20",
   "profile": "https://github.com/UchihaIthachi",
   "contributions": [
     {
@@ -8,10 +8,10 @@
       "project": "Jaeger (CNCF)",
       "number": 10311,
       "kind": "pr",
-      "status": "review",
-      "date": "2026-11-28",
+      "status": "merged",
+      "date": "2026-12-19",
       "title": "fix(mcp): Bound the tool name label in MCP metrics",
-      "summary": "Jaeger's MCP metrics labelled each call with the tool name sent by the client, so calls to made-up tool names each created a new metrics series (unbounded cardinality from untrusted input). The fix keeps the name only for registered tools and records anything else as `_OTHER`; a new test fails without it. Found and measured it myself and filed #10310.",
+      "summary": "Jaeger's MCP metrics labelled each call with the tool name sent by the client, so calls to made-up tool names each created a new metrics series (unbounded cardinality from untrusted input). The fix keeps the name only for registered tools and records anything else as `_OTHER`; a new test fails without it. Found and measured it myself and filed #10310; a maintainer marked the issue help wanted, then approved and merged the fix.",
       "diff": "3 files · +73 −1",
       "tags": [
         "Go",
@@ -19,7 +19,7 @@
         "OpenTelemetry metrics"
       ],
       "url": "https://github.com/jaegertracing/jaeger/pull/10311",
-      "note": "Opened 28 Nov 2026"
+      "note": "Opened 28 Nov → merged 19 Dec 2026"
     },
     {
       "org": "kedacore",
@@ -209,7 +209,7 @@
         "Prometheus"
       ],
       "url": "https://github.com/kubeflow/spark-operator/pull/3249",
-      "note": "Opened 18 Oct · LGTM 20 Oct · waiting for /approve"
+      "note": "Opened 18 Oct · rebased after maintainer review · all checks green 15 Dec"
     },
     {
       "org": "kedacore",
@@ -402,10 +402,10 @@
       "project": "Kubernetes MCP Server",
       "number": 1700,
       "kind": "pr",
-      "status": "review",
+      "status": "closed",
       "date": "2026-11-18",
       "title": "feat(http): add per-client rate limiting",
-      "summary": "Adds per-client rate limiting to the Kubernetes MCP server's HTTP transport (refs #1472), with 18 new tests and docs, including a caveat about trusting proxy headers.",
+      "summary": "Per-client rate limiting for the Kubernetes MCP server's HTTP transport (refs #1472), with 18 new tests and docs. I closed it myself in favour of a maintainer-side design PR (#1657) that covers the same ground.",
       "diff": "11 files · +670 −3",
       "tags": [
         "Go",
@@ -413,7 +413,7 @@
         "Rate limiting"
       ],
       "url": "https://github.com/containers/kubernetes-mcp-server/pull/1700",
-      "note": "Opened 18 Nov 2026"
+      "note": "Opened 18 Nov · closed 30 Nov 2026"
     }
   ]
 }

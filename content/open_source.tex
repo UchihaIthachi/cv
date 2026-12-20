@@ -11,6 +11,8 @@
     Added the \kw{kgateway\_build\_info} Prometheus metric (version, revision, Go version, OS/arch) so operators can see which build each pod runs; shipped in \kw{kgateway v2.5.0-beta.2}.
   \item \textbf{\href{https://github.com/jaegertracing/jaeger/pull/9997}{Jaeger \#9997}} (CNCF) \hfill \textit{Merged, Nov 2026}\\
     Found and reported (\#9991) a bug in Jaeger's \kw{MCP} trace-topology tool: spans in parent cycles were dropped though still counted; fix walks the spans no root reaches, with tests.
+  \item \textbf{\href{https://github.com/jaegertracing/jaeger/pull/10311}{Jaeger \#10311}} (CNCF) \hfill \textit{Merged, Dec 2026}\\
+    Found and reported (\#10310) that Jaeger's \kw{MCP} metrics used a client-sent tool name as a label (unbounded series); fix keeps registered names only and counts the rest as \texttt{\_OTHER}, with a test.
   \item \textbf{\href{https://github.com/containers/kubernetes-mcp-server/pull/1482}{kubernetes-mcp-server \#1482}} \hfill \textit{Merged, Oct 2026}\\
     Fixed flaky HTTP server startup in the \kw{Go} test suite with a 5\,s readiness poll and cleanup before failing.
   \item \textbf{\href{https://github.com/containers/kubernetes-mcp-server/pull/1549}{kubernetes-mcp-server \#1549}} \hfill \textit{Merged, Oct 2026}\\
@@ -27,9 +29,7 @@
     \kw{gRPC} client metrics for the \kw{Temporal} scaler (\#8350); connect-time call labelled \texttt{initialization}; Temporal e2e passed.
   \item \textbf{\href{https://github.com/kgateway-dev/kgateway/pull/14945}{kgateway \#14945}} (CNCF) \hfill \textit{In review}\\
     \kw{statPrefix} for local rate limits on the traffic policy, with route template tokens; unit and translator tests.
-  \item \textbf{\href{https://github.com/containers/kubernetes-mcp-server/pull/1700}{kubernetes-mcp-server \#1700}} \hfill \textit{In review}\\
-    Per-client \kw{rate limiting} for the Kubernetes \kw{MCP} server's HTTP transport; 18 new tests, docs.
-  \item \textbf{\href{https://github.com/kubeflow/spark-operator/pull/3249}{Kubeflow Spark Operator \#3249}} \hfill \textit{In review (LGTM)}\\
+  \item \textbf{\href{https://github.com/kubeflow/spark-operator/pull/3249}{Kubeflow Spark Operator \#3249}} \hfill \textit{In review}\\
     20 \kw{Ginkgo} specs covering every executor pod-phase transition: \kw{100\%} of \texttt{sparkpod\_metrics.go}, plus a log message fix.
   \item \textbf{\href{https://github.com/apache/skywalking/issues/14194}{Apache SkyWalking \#14194}} \hfill \textit{Bug reported, Nov 2026}\\
     Found and reported \kw{MCP} server config bugs (\texttt{.env} ignored, malformed values silently accepted) with a reproduction; fix by another contributor in banyandb \#1460.
