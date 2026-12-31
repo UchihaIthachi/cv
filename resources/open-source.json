@@ -1,7 +1,83 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-31",
   "profile": "https://github.com/UchihaIthachi",
   "contributions": [
+    {
+      "org": "apache",
+      "repo": "skywalking-banyandb",
+      "project": "Apache SkyWalking BanyanDB",
+      "number": 1650,
+      "kind": "pr",
+      "status": "review",
+      "date": "2026-12-31",
+      "title": "Collect native logs with bydbctl rca collect",
+      "summary": "Adds `bydbctl rca collect --source native-log`, a command that saves the logs BanyanDB stored about its own nodes, for a chosen time range, node and level, so an incident can be studied later. The exit code tells a complete collection from one with gaps. Tested with the built program against a cluster with two data nodes. It is the second and last part of apache/skywalking#14223.",
+      "diff": "12 files · +992 −62",
+      "tags": [
+        "Go",
+        "CLI",
+        "Distributed systems"
+      ],
+      "url": "https://github.com/apache/skywalking-banyandb/pull/1650",
+      "note": "Opened 31 Dec 2026"
+    },
+    {
+      "org": "kgateway-dev",
+      "repo": "kgateway",
+      "project": "kgateway (CNCF)",
+      "number": 15372,
+      "kind": "pr",
+      "status": "review",
+      "date": "2026-12-30",
+      "title": "Report Programmed=False when a Gateway can't be built",
+      "summary": "When kgateway's deployer could not build a Gateway, for example because its GatewayParameters did not exist, the Gateway still reported Programmed=True, so `kubectl wait` succeeded with no proxy running. The fix reports Programmed=False on the Gateway and its listeners, with unit tests and an envtest. Part of #15277.",
+      "diff": "4 files · +244 −23",
+      "tags": [
+        "Go",
+        "Gateway API",
+        "Kubernetes"
+      ],
+      "url": "https://github.com/kgateway-dev/kgateway/pull/15372",
+      "note": "Opened 30 Dec 2026"
+    },
+    {
+      "org": "apache",
+      "repo": "skywalking-banyandb",
+      "project": "Apache SkyWalking BanyanDB",
+      "number": 1580,
+      "kind": "pr",
+      "status": "merged",
+      "date": "2026-12-30",
+      "title": "Row selection and hard limits for the exporter",
+      "summary": "Extends BanyanDB's data exporter so logs can be collected safely during an incident: the request picks a time range, stream and nodes, and every data node must confirm the row and byte limits before anything is sent. Limits are checked before each write, on both sides, so a collection can't fill a disk. Tested on a cluster with two data nodes. It is the first of two code parts of apache/skywalking#14223 and follows my merged design (#1568).",
+      "diff": "56 files · +7400 −195",
+      "tags": [
+        "Go",
+        "gRPC",
+        "Distributed systems"
+      ],
+      "url": "https://github.com/apache/skywalking-banyandb/pull/1580",
+      "note": "Opened 25 Dec → merged 30 Dec 2026"
+    },
+    {
+      "org": "apache",
+      "repo": "skywalking-banyandb",
+      "project": "Apache SkyWalking BanyanDB",
+      "number": 1568,
+      "kind": "pr",
+      "status": "merged",
+      "date": "2026-12-23",
+      "title": "Design of bounded log collection for incidents",
+      "summary": "Design document for collecting BanyanDB's own logs during an incident: what is selected, how rows and bytes are limited, and how the result says whether it is complete. A maintainer approved and merged it, and the code PRs #1580 and #1650 follow it.",
+      "diff": "3 files · +644",
+      "tags": [
+        "Design",
+        "Docs",
+        "Distributed systems"
+      ],
+      "url": "https://github.com/apache/skywalking-banyandb/pull/1568",
+      "note": "Opened 22 Dec → merged 23 Dec 2026"
+    },
     {
       "org": "jaegertracing",
       "repo": "jaeger",
@@ -395,6 +471,24 @@
       ],
       "url": "https://github.com/apache/camel-k/pull/6974",
       "note": "Opened 15 Nov → merged 17 Nov 2026"
+    },
+    {
+      "org": "apache",
+      "repo": "skywalking-banyandb",
+      "project": "Apache SkyWalking BanyanDB",
+      "number": 1517,
+      "kind": "pr",
+      "status": "closed",
+      "date": "2026-12-22",
+      "title": "First version of rca collect",
+      "summary": "First version of the incident log collection command. The maintainers asked for a different structure, so I closed it and replaced it with a design document (#1568) and two smaller code PRs (#1580, #1650).",
+      "diff": "20 files · +4568 −1",
+      "tags": [
+        "Go",
+        "CLI"
+      ],
+      "url": "https://github.com/apache/skywalking-banyandb/pull/1517",
+      "note": "Opened 6 Dec · closed 22 Dec 2026"
     },
     {
       "org": "containers",

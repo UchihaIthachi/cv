@@ -11,6 +11,8 @@
     Added the \kw{kgateway\_build\_info} Prometheus metric (version, revision, Go version, OS/arch) so operators can see which build each pod runs; shipped in \kw{kgateway v2.5.0-beta.2}.
   \item \textbf{\href{https://github.com/jaegertracing/jaeger/pull/9997}{Jaeger \#9997}} (CNCF) \hfill \textit{Merged, Nov 2026}\\
     Found and reported (\#9991) a bug in Jaeger's \kw{MCP} trace-topology tool: spans in parent cycles were dropped though still counted; fix walks the spans no root reaches, with tests.
+  \item \textbf{\href{https://github.com/apache/skywalking-banyandb/pull/1580}{Apache SkyWalking BanyanDB \#1580}} \hfill \textit{Merged, Dec 2026}\\
+    Designed (\href{https://github.com/apache/skywalking-banyandb/pull/1568}{\#1568}, merged) and built bounded log collection in the exporter: every data node confirms row and byte limits over \kw{gRPC}, checked before each write on both sides; cluster tests.
   \item \textbf{\href{https://github.com/jaegertracing/jaeger/pull/10311}{Jaeger \#10311}} (CNCF) \hfill \textit{Merged, Dec 2026}\\
     Found and reported (\#10310) that Jaeger's \kw{MCP} metrics used a client-sent tool name as a label (unbounded series); fix keeps registered names only and counts the rest as \texttt{\_OTHER}, with a test.
   \item \textbf{\href{https://github.com/containers/kubernetes-mcp-server/pull/1482}{kubernetes-mcp-server \#1482}} \hfill \textit{Merged, Oct 2026}\\
@@ -25,10 +27,14 @@
     \kw{NATS JetStream} autoscaler for Camel K's \kw{KEDA} trait (feature I proposed, \#6973): scaler mapping, unit and e2e tests, docs.
   \item \textbf{\href{https://github.com/apache/camel-k/pull/6933}{Apache Camel K \#6933}} \hfill \textit{Merged, Nov 2026}\\
     \kw{Apache Pulsar} autoscaler for Camel K's \kw{KEDA} trait: scaler mapping, unit and e2e tests, docs.
+  \item \textbf{\href{https://github.com/apache/skywalking-banyandb/pull/1650}{Apache SkyWalking BanyanDB \#1650}} \hfill \textit{In review}\\
+    \texttt{bydbctl rca collect} command on top of \#1580: saves a cluster's own logs for an incident window; exit codes separate complete results from ones with gaps.
   \item \textbf{\href{https://github.com/kedacore/keda/pull/8356}{KEDA \#8356}} (CNCF) \hfill \textit{In review (approved)}\\
     \kw{gRPC} client metrics for the \kw{Temporal} scaler (\#8350); connect-time call labelled \texttt{initialization}; Temporal e2e passed.
   \item \textbf{\href{https://github.com/kgateway-dev/kgateway/pull/14945}{kgateway \#14945}} (CNCF) \hfill \textit{In review}\\
     \kw{statPrefix} for local rate limits on the traffic policy, with route template tokens; unit and translator tests.
+  \item \textbf{\href{https://github.com/kgateway-dev/kgateway/pull/15372}{kgateway \#15372}} (CNCF) \hfill \textit{In review}\\
+    Gateways whose proxy can't be built report \texttt{Programmed=False} instead of \texttt{True} (part of \#15277); unit tests and an envtest.
   \item \textbf{\href{https://github.com/kubeflow/spark-operator/pull/3249}{Kubeflow Spark Operator \#3249}} \hfill \textit{In review}\\
     20 \kw{Ginkgo} specs covering every executor pod-phase transition: \kw{100\%} of \texttt{sparkpod\_metrics.go}, plus a log message fix.
   \item \textbf{\href{https://github.com/apache/skywalking/issues/14194}{Apache SkyWalking \#14194}} \hfill \textit{Bug reported, Nov 2026}\\
