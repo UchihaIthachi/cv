@@ -1,25 +1,44 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "profile": "https://github.com/UchihaIthachi",
   "contributions": [
+    {
+      "org": "kubeflow",
+      "repo": "spark-operator",
+      "project": "Kubeflow Spark Operator",
+      "number": 3435,
+      "kind": "pr",
+      "status": "review",
+      "date": "2026-12-31",
+      "title": "Generate the API reference with crd-ref-docs",
+      "summary": "Moves the operator's API reference from the old generator to crd-ref-docs, the tool I had evaluated under #3130. The page shrinks from 4,536 lines to 913. Eight type names exist in both API versions, and the tool's built-in templates link by name only, so small templates of my own put the version into each link. Checked field by field against the old page: no field lost, no broken link, website build passes. Closes #3130.",
+      "diff": "11 files · +1043 −4746",
+      "tags": [
+        "Go",
+        "Docs tooling",
+        "Kubernetes"
+      ],
+      "url": "https://github.com/kubeflow/spark-operator/pull/3435",
+      "note": "Opened 31 Dec 2026"
+    },
     {
       "org": "apache",
       "repo": "skywalking-banyandb",
       "project": "Apache SkyWalking BanyanDB",
       "number": 1650,
       "kind": "pr",
-      "status": "review",
-      "date": "2026-12-31",
+      "status": "merged",
+      "date": "2027-01-01",
       "title": "Collect native logs with bydbctl rca collect",
       "summary": "Adds `bydbctl rca collect --source native-log`, a command that saves the logs BanyanDB stored about its own nodes, for a chosen time range, node and level, so an incident can be studied later. The exit code tells a complete collection from one with gaps. Tested with the built program against a cluster with two data nodes. It is the second and last part of apache/skywalking#14223.",
-      "diff": "12 files · +992 −62",
+      "diff": "19 files · +1144 −77",
       "tags": [
         "Go",
         "CLI",
         "Distributed systems"
       ],
       "url": "https://github.com/apache/skywalking-banyandb/pull/1650",
-      "note": "Opened 31 Dec 2026"
+      "note": "Opened 31 Dec → merged 1 Jan 2027"
     },
     {
       "org": "kgateway-dev",
@@ -433,7 +452,7 @@
         "Docs tooling"
       ],
       "url": "https://github.com/kubeflow/spark-operator/issues/3130",
-      "note": "Assigned 22 Oct 2026"
+      "note": "Assigned 22 Oct 2026 · PR #3435 opened 31 Dec"
     },
     {
       "org": "kgateway-dev",

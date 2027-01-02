@@ -27,7 +27,7 @@
     \kw{NATS JetStream} autoscaler for Camel K's \kw{KEDA} trait (feature I proposed, \#6973): scaler mapping, unit and e2e tests, docs.
   \item \textbf{\href{https://github.com/apache/camel-k/pull/6933}{Apache Camel K \#6933}} \hfill \textit{Merged, Nov 2026}\\
     \kw{Apache Pulsar} autoscaler for Camel K's \kw{KEDA} trait: scaler mapping, unit and e2e tests, docs.
-  \item \textbf{\href{https://github.com/apache/skywalking-banyandb/pull/1650}{Apache SkyWalking BanyanDB \#1650}} \hfill \textit{In review}\\
+  \item \textbf{\href{https://github.com/apache/skywalking-banyandb/pull/1650}{Apache SkyWalking BanyanDB \#1650}} \hfill \textit{Merged, Jan 2027}\\
     \texttt{bydbctl rca collect} command on top of \#1580: saves a cluster's own logs for an incident window; exit codes separate complete results from ones with gaps.
   \item \textbf{\href{https://github.com/kedacore/keda/pull/8356}{KEDA \#8356}} (CNCF) \hfill \textit{In review (approved)}\\
     \kw{gRPC} client metrics for the \kw{Temporal} scaler (\#8350); connect-time call labelled \texttt{initialization}; Temporal e2e passed.
@@ -37,6 +37,8 @@
     Gateways whose proxy can't be built report \texttt{Programmed=False} instead of \texttt{True} (part of \#15277); unit tests and an envtest.
   \item \textbf{\href{https://github.com/kubeflow/spark-operator/pull/3249}{Kubeflow Spark Operator \#3249}} \hfill \textit{In review}\\
     20 \kw{Ginkgo} specs covering every executor pod-phase transition: \kw{100\%} of \texttt{sparkpod\_metrics.go}, plus a log message fix.
+  \item \textbf{\href{https://github.com/kubeflow/spark-operator/pull/3435}{Kubeflow Spark Operator \#3435}} \hfill \textit{In review}\\
+    API reference moved to \kw{crd-ref-docs} (closes \#3130, after my evaluation): own templates keep links between the two API versions right; checked field by field against the old page.
   \item \textbf{\href{https://github.com/apache/skywalking/issues/14194}{Apache SkyWalking \#14194}} \hfill \textit{Bug reported, Nov 2026}\\
     Found and reported \kw{MCP} server config bugs (\texttt{.env} ignored, malformed values silently accepted) with a reproduction; fix by another contributor in banyandb \#1460.
   \item \textbf{\href{https://github.com/containers/kubernetes-mcp-server/issues/1568}{kubernetes-mcp-server \#1568}} \hfill \textit{Root-caused, Oct 2026}\\
